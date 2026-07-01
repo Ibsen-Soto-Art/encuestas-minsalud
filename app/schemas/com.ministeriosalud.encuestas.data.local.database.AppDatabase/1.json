@@ -1,0 +1,1068 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "ea98518161e3a3142283aec64456f826",
+    "entities": [
+      {
+        "tableName": "municipios",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`codigo` TEXT NOT NULL, `nombre` TEXT NOT NULL, `departamento` TEXT NOT NULL, PRIMARY KEY(`codigo`))",
+        "fields": [
+          {
+            "fieldPath": "codigo",
+            "columnName": "codigo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "departamento",
+            "columnName": "departamento",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "codigo"
+          ]
+        }
+      },
+      {
+        "tableName": "usuarios",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id_usuario` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nombre_completo` TEXT NOT NULL, `numero_documento` TEXT NOT NULL, `email` TEXT, `rol` TEXT NOT NULL, `dispositivo_id` TEXT, `activo` INTEGER NOT NULL, `created_at` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "idUsuario",
+            "columnName": "id_usuario",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreCompleto",
+            "columnName": "nombre_completo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numeroDocumento",
+            "columnName": "numero_documento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "email",
+            "columnName": "email",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rol",
+            "columnName": "rol",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dispositivoId",
+            "columnName": "dispositivo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "activo",
+            "columnName": "activo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id_usuario"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_usuarios_numero_documento",
+            "unique": true,
+            "columnNames": [
+              "numero_documento"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_usuarios_numero_documento` ON `${TABLE_NAME}` (`numero_documento`)"
+          }
+        ]
+      },
+      {
+        "tableName": "personas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`numero_documento` TEXT NOT NULL, `tipo_documento` TEXT NOT NULL, `nombres` TEXT NOT NULL, `apellidos` TEXT NOT NULL, `fecha_nacimiento` INTEGER, `sexo` TEXT, `telefono` TEXT, `email` TEXT, `direccion` TEXT, `estrato` INTEGER, `eps` TEXT, `ocupacion` TEXT, `municipio_codigo` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `sync_version` INTEGER NOT NULL, `sync_status` TEXT NOT NULL, PRIMARY KEY(`numero_documento`), FOREIGN KEY(`municipio_codigo`) REFERENCES `municipios`(`codigo`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "numeroDocumento",
+            "columnName": "numero_documento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoDocumento",
+            "columnName": "tipo_documento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombres",
+            "columnName": "nombres",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apellidos",
+            "columnName": "apellidos",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaNacimiento",
+            "columnName": "fecha_nacimiento",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sexo",
+            "columnName": "sexo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "telefono",
+            "columnName": "telefono",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "email",
+            "columnName": "email",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "direccion",
+            "columnName": "direccion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estrato",
+            "columnName": "estrato",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "eps",
+            "columnName": "eps",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ocupacion",
+            "columnName": "ocupacion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "municipioCodigo",
+            "columnName": "municipio_codigo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncVersion",
+            "columnName": "sync_version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "numero_documento"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_personas_municipio_codigo",
+            "unique": false,
+            "columnNames": [
+              "municipio_codigo"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_personas_municipio_codigo` ON `${TABLE_NAME}` (`municipio_codigo`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "municipios",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "municipio_codigo"
+            ],
+            "referencedColumns": [
+              "codigo"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "historial_encuestas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id_encuesta` TEXT NOT NULL, `numero_documento` TEXT NOT NULL, `id_encuestador` INTEGER NOT NULL, `dispositivo_id` TEXT NOT NULL, `nombres` TEXT, `apellidos` TEXT, `fecha_nacimiento` INTEGER, `sexo` TEXT, `telefono` TEXT, `email` TEXT, `direccion` TEXT, `estrato` INTEGER, `eps` TEXT, `ocupacion` TEXT, `municipio_codigo` TEXT, `p01_afiliacion_salud` INTEGER, `p02_personas_hogar` INTEGER, `p03_acceso_agua` INTEGER, `p04_acceso_energia` INTEGER, `p05_nivel_educativo` TEXT, `p06_ingreso_mensual` TEXT, `p07_condicion_vivienda` TEXT, `p08_enfermedades` TEXT, `p09_vacunacion_al_dia` INTEGER, `p10_embarazo_actual` INTEGER, `fecha_encuesta` INTEGER NOT NULL, `fecha_sincronizacion` INTEGER, `es_actualizacion` INTEGER NOT NULL, `version_anterior_id` TEXT, `sync_status` TEXT NOT NULL, `created_at` INTEGER NOT NULL, PRIMARY KEY(`id_encuesta`), FOREIGN KEY(`numero_documento`) REFERENCES `personas`(`numero_documento`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`id_encuestador`) REFERENCES `usuarios`(`id_usuario`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`municipio_codigo`) REFERENCES `municipios`(`codigo`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`version_anterior_id`) REFERENCES `historial_encuestas`(`id_encuesta`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "idEncuesta",
+            "columnName": "id_encuesta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numeroDocumento",
+            "columnName": "numero_documento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idEncuestador",
+            "columnName": "id_encuestador",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dispositivoId",
+            "columnName": "dispositivo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombres",
+            "columnName": "nombres",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apellidos",
+            "columnName": "apellidos",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fechaNacimiento",
+            "columnName": "fecha_nacimiento",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sexo",
+            "columnName": "sexo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "telefono",
+            "columnName": "telefono",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "email",
+            "columnName": "email",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "direccion",
+            "columnName": "direccion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estrato",
+            "columnName": "estrato",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "eps",
+            "columnName": "eps",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ocupacion",
+            "columnName": "ocupacion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "municipioCodigo",
+            "columnName": "municipio_codigo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p01AfiliacionSalud",
+            "columnName": "p01_afiliacion_salud",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p02PersonasHogar",
+            "columnName": "p02_personas_hogar",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p03AccesoAgua",
+            "columnName": "p03_acceso_agua",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p04AccesoEnergia",
+            "columnName": "p04_acceso_energia",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p05NivelEducativo",
+            "columnName": "p05_nivel_educativo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p06IngresoMensual",
+            "columnName": "p06_ingreso_mensual",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p07CondicionVivienda",
+            "columnName": "p07_condicion_vivienda",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p08Enfermedades",
+            "columnName": "p08_enfermedades",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p09VacunacionAlDia",
+            "columnName": "p09_vacunacion_al_dia",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p10EmbarazoActual",
+            "columnName": "p10_embarazo_actual",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fechaEncuesta",
+            "columnName": "fecha_encuesta",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaSincronizacion",
+            "columnName": "fecha_sincronizacion",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "esActualizacion",
+            "columnName": "es_actualizacion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versionAnteriorId",
+            "columnName": "version_anterior_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id_encuesta"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_historial_encuestas_numero_documento",
+            "unique": false,
+            "columnNames": [
+              "numero_documento"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_historial_encuestas_numero_documento` ON `${TABLE_NAME}` (`numero_documento`)"
+          },
+          {
+            "name": "index_historial_encuestas_id_encuestador",
+            "unique": false,
+            "columnNames": [
+              "id_encuestador"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_historial_encuestas_id_encuestador` ON `${TABLE_NAME}` (`id_encuestador`)"
+          },
+          {
+            "name": "index_historial_encuestas_municipio_codigo",
+            "unique": false,
+            "columnNames": [
+              "municipio_codigo"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_historial_encuestas_municipio_codigo` ON `${TABLE_NAME}` (`municipio_codigo`)"
+          },
+          {
+            "name": "index_historial_encuestas_version_anterior_id",
+            "unique": false,
+            "columnNames": [
+              "version_anterior_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_historial_encuestas_version_anterior_id` ON `${TABLE_NAME}` (`version_anterior_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "personas",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "numero_documento"
+            ],
+            "referencedColumns": [
+              "numero_documento"
+            ]
+          },
+          {
+            "table": "usuarios",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "id_encuestador"
+            ],
+            "referencedColumns": [
+              "id_usuario"
+            ]
+          },
+          {
+            "table": "municipios",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "municipio_codigo"
+            ],
+            "referencedColumns": [
+              "codigo"
+            ]
+          },
+          {
+            "table": "historial_encuestas",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "version_anterior_id"
+            ],
+            "referencedColumns": [
+              "id_encuesta"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "cola_sincronizacion",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id_cola` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `id_encuesta` TEXT NOT NULL, `numero_documento` TEXT NOT NULL, `accion` TEXT NOT NULL, `fecha_encuesta` INTEGER NOT NULL, `estado` TEXT NOT NULL, `intentos` INTEGER NOT NULL, `ultimo_error` TEXT, `creado_en` INTEGER NOT NULL, `enviado_en` INTEGER, FOREIGN KEY(`id_encuesta`) REFERENCES `historial_encuestas`(`id_encuesta`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`numero_documento`) REFERENCES `personas`(`numero_documento`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "idCola",
+            "columnName": "id_cola",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idEncuesta",
+            "columnName": "id_encuesta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numeroDocumento",
+            "columnName": "numero_documento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accion",
+            "columnName": "accion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaEncuesta",
+            "columnName": "fecha_encuesta",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "intentos",
+            "columnName": "intentos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ultimoError",
+            "columnName": "ultimo_error",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enviadoEn",
+            "columnName": "enviado_en",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id_cola"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cola_sincronizacion_id_encuesta",
+            "unique": false,
+            "columnNames": [
+              "id_encuesta"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cola_sincronizacion_id_encuesta` ON `${TABLE_NAME}` (`id_encuesta`)"
+          },
+          {
+            "name": "index_cola_sincronizacion_numero_documento",
+            "unique": false,
+            "columnNames": [
+              "numero_documento"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cola_sincronizacion_numero_documento` ON `${TABLE_NAME}` (`numero_documento`)"
+          },
+          {
+            "name": "index_cola_sincronizacion_estado",
+            "unique": false,
+            "columnNames": [
+              "estado"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cola_sincronizacion_estado` ON `${TABLE_NAME}` (`estado`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "historial_encuestas",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "id_encuesta"
+            ],
+            "referencedColumns": [
+              "id_encuesta"
+            ]
+          },
+          {
+            "table": "personas",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "numero_documento"
+            ],
+            "referencedColumns": [
+              "numero_documento"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "log_conflictos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id_conflicto` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `numero_documento` TEXT NOT NULL, `id_encuesta_nueva` TEXT NOT NULL, `id_encuesta_previa` TEXT NOT NULL, `nombres_anterior` TEXT, `nombres_nuevo` TEXT, `apellidos_anterior` TEXT, `apellidos_nuevo` TEXT, `telefono_anterior` TEXT, `telefono_nuevo` TEXT, `email_anterior` TEXT, `email_nuevo` TEXT, `direccion_anterior` TEXT, `direccion_nuevo` TEXT, `estrato_anterior` INTEGER, `estrato_nuevo` INTEGER, `eps_anterior` TEXT, `eps_nuevo` TEXT, `ocupacion_anterior` TEXT, `ocupacion_nuevo` TEXT, `municipio_anterior` TEXT, `municipio_nuevo` TEXT, `p01_anterior` INTEGER, `p01_nuevo` INTEGER, `p02_anterior` INTEGER, `p02_nuevo` INTEGER, `p03_anterior` INTEGER, `p03_nuevo` INTEGER, `p04_anterior` INTEGER, `p04_nuevo` INTEGER, `p05_anterior` TEXT, `p05_nuevo` TEXT, `p06_anterior` TEXT, `p06_nuevo` TEXT, `p07_anterior` TEXT, `p07_nuevo` TEXT, `p08_anterior` TEXT, `p08_nuevo` TEXT, `p09_anterior` INTEGER, `p09_nuevo` INTEGER, `p10_anterior` INTEGER, `p10_nuevo` INTEGER, `telefono_resultado` TEXT, `direccion_resultado` TEXT, `eps_resultado` TEXT, `ocupacion_resultado` TEXT, `estrato_resultado` INTEGER, `estrategia` TEXT NOT NULL, `ts_encuesta_nueva` INTEGER NOT NULL, `ts_encuesta_previa` INTEGER NOT NULL, `resuelto_en` INTEGER NOT NULL, `resuelto_por` INTEGER, FOREIGN KEY(`numero_documento`) REFERENCES `personas`(`numero_documento`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`id_encuesta_nueva`) REFERENCES `historial_encuestas`(`id_encuesta`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`id_encuesta_previa`) REFERENCES `historial_encuestas`(`id_encuesta`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`resuelto_por`) REFERENCES `usuarios`(`id_usuario`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "idConflicto",
+            "columnName": "id_conflicto",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numeroDocumento",
+            "columnName": "numero_documento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idEncuestaNueva",
+            "columnName": "id_encuesta_nueva",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idEncuestaPrevia",
+            "columnName": "id_encuesta_previa",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombresAnterior",
+            "columnName": "nombres_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nombresNuevo",
+            "columnName": "nombres_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apellidosAnterior",
+            "columnName": "apellidos_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apellidosNuevo",
+            "columnName": "apellidos_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "telefonoAnterior",
+            "columnName": "telefono_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "telefonoNuevo",
+            "columnName": "telefono_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "emailAnterior",
+            "columnName": "email_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "emailNuevo",
+            "columnName": "email_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "direccionAnterior",
+            "columnName": "direccion_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "direccionNuevo",
+            "columnName": "direccion_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estratoAnterior",
+            "columnName": "estrato_anterior",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "estratoNuevo",
+            "columnName": "estrato_nuevo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "epsAnterior",
+            "columnName": "eps_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "epsNuevo",
+            "columnName": "eps_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ocupacionAnterior",
+            "columnName": "ocupacion_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ocupacionNuevo",
+            "columnName": "ocupacion_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "municipioAnterior",
+            "columnName": "municipio_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "municipioNuevo",
+            "columnName": "municipio_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p01Anterior",
+            "columnName": "p01_anterior",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p01Nuevo",
+            "columnName": "p01_nuevo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p02Anterior",
+            "columnName": "p02_anterior",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p02Nuevo",
+            "columnName": "p02_nuevo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p03Anterior",
+            "columnName": "p03_anterior",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p03Nuevo",
+            "columnName": "p03_nuevo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p04Anterior",
+            "columnName": "p04_anterior",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p04Nuevo",
+            "columnName": "p04_nuevo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p05Anterior",
+            "columnName": "p05_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p05Nuevo",
+            "columnName": "p05_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p06Anterior",
+            "columnName": "p06_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p06Nuevo",
+            "columnName": "p06_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p07Anterior",
+            "columnName": "p07_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p07Nuevo",
+            "columnName": "p07_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p08Anterior",
+            "columnName": "p08_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p08Nuevo",
+            "columnName": "p08_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "p09Anterior",
+            "columnName": "p09_anterior",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p09Nuevo",
+            "columnName": "p09_nuevo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p10Anterior",
+            "columnName": "p10_anterior",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "p10Nuevo",
+            "columnName": "p10_nuevo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "telefonoResultado",
+            "columnName": "telefono_resultado",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "direccionResultado",
+            "columnName": "direccion_resultado",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "epsResultado",
+            "columnName": "eps_resultado",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ocupacionResultado",
+            "columnName": "ocupacion_resultado",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estratoResultado",
+            "columnName": "estrato_resultado",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "estrategia",
+            "columnName": "estrategia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tsEncuestaNueva",
+            "columnName": "ts_encuesta_nueva",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tsEncuestaPrevia",
+            "columnName": "ts_encuesta_previa",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resueltoEn",
+            "columnName": "resuelto_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resueltoPor",
+            "columnName": "resuelto_por",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id_conflicto"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_log_conflictos_numero_documento",
+            "unique": false,
+            "columnNames": [
+              "numero_documento"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_log_conflictos_numero_documento` ON `${TABLE_NAME}` (`numero_documento`)"
+          },
+          {
+            "name": "index_log_conflictos_id_encuesta_nueva",
+            "unique": false,
+            "columnNames": [
+              "id_encuesta_nueva"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_log_conflictos_id_encuesta_nueva` ON `${TABLE_NAME}` (`id_encuesta_nueva`)"
+          },
+          {
+            "name": "index_log_conflictos_id_encuesta_previa",
+            "unique": false,
+            "columnNames": [
+              "id_encuesta_previa"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_log_conflictos_id_encuesta_previa` ON `${TABLE_NAME}` (`id_encuesta_previa`)"
+          },
+          {
+            "name": "index_log_conflictos_resuelto_por",
+            "unique": false,
+            "columnNames": [
+              "resuelto_por"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_log_conflictos_resuelto_por` ON `${TABLE_NAME}` (`resuelto_por`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "personas",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "numero_documento"
+            ],
+            "referencedColumns": [
+              "numero_documento"
+            ]
+          },
+          {
+            "table": "historial_encuestas",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "id_encuesta_nueva"
+            ],
+            "referencedColumns": [
+              "id_encuesta"
+            ]
+          },
+          {
+            "table": "historial_encuestas",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "id_encuesta_previa"
+            ],
+            "referencedColumns": [
+              "id_encuesta"
+            ]
+          },
+          {
+            "table": "usuarios",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "resuelto_por"
+            ],
+            "referencedColumns": [
+              "id_usuario"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "reporte_plano",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id_reporte` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `tipo_reporte` TEXT NOT NULL, `fecha_generacion` INTEGER NOT NULL, `fecha_desde` INTEGER, `fecha_hasta` INTEGER, `ruta_archivo` TEXT NOT NULL, `registros_incluidos` INTEGER NOT NULL, `generado_por` INTEGER, FOREIGN KEY(`generado_por`) REFERENCES `usuarios`(`id_usuario`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "idReporte",
+            "columnName": "id_reporte",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoReporte",
+            "columnName": "tipo_reporte",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaGeneracion",
+            "columnName": "fecha_generacion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaDesde",
+            "columnName": "fecha_desde",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fechaHasta",
+            "columnName": "fecha_hasta",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "rutaArchivo",
+            "columnName": "ruta_archivo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "registrosIncluidos",
+            "columnName": "registros_incluidos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "generadoPor",
+            "columnName": "generado_por",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id_reporte"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_reporte_plano_generado_por",
+            "unique": false,
+            "columnNames": [
+              "generado_por"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_reporte_plano_generado_por` ON `${TABLE_NAME}` (`generado_por`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "usuarios",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "generado_por"
+            ],
+            "referencedColumns": [
+              "id_usuario"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ea98518161e3a3142283aec64456f826')"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+/build/
+/app/build/
+.kotlin/
+
+# Local configuration (machine-specific, never commit)
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+.vscode/
+
+# Claude Code session state
+.claude/
+
+# Signing (nunca se debe commitear un keystore real)
+*.jks
+*.keystore
+
+# APKs generados
+*.apk
+*.aab
+
+# Logs
+*.log
+
+# OS
+.DS_Store

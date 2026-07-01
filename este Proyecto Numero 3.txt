@@ -1,0 +1,13 @@
+este Proyecto Numero 3 
+que tenga un CRUD
+* ofrecer instalacion en android 
+* debe permitir trabajar offLine
+* garantizar la integralidad de Datos al sincronizar.
+* Debe tener el documento como ID primario
+
+BAsiacamente lo que explico el profesor es que si tenemos un forlmualio en la cual se llenan los datos basicos de una persona, como ejemplo tomo a jorge y luis, en la cual jorge es el encuestador y luis es el encuestado, jorge haber el formulario en su celular y se encuentra a luis y lo va a encuestar pero ya en un pasado luis habia sido encuestado pero la informacion esta un poco desactualisada verificar que es el mismo luis con el numero de cedula, guardar más información sin borrar la intigua, pero priorisando la informacion nueva, debe funcion con intenert y sin internet.
+
+Lo que más le interesa es el modelo logico de los pasos de sincronizacion de datos y el orden del modelo, realizando diferentes pruebas, como bota el reporte en un archivo plano, donde se evidencia información nueva.
+este problema lo tiene el ministerio de salud.
+
+Lo que quiere el profe para hoy a las 5 pm es la estructura de la base de datos que podria solucionar esto, que pueda manipular estos datos de la mejor manera y optimizada , que sea bastante completa y solida
